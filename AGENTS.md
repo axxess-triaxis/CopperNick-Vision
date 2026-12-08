@@ -12,7 +12,7 @@ CopperNick Vision is an AI-native cyclone impact and infrastructure vulnerabilit
 - `tests/`: pytest suites, one per module (`test_<module>.py`)
 - `docs/ARCHITECTURE.md`: architecture
 - `Dockerfile`, `.gcloudignore`: container and Cloud Run deploy
-- `.env.example`: environment variables; copy to `.env` locally
+- `.env.example`: environment variable names. The app reads `os.environ` and does not load `.env` itself, so export the values into your shell (for example `set -a; . ./.env; set +a`) before starting it
 
 ## Commands
 
@@ -23,7 +23,7 @@ pytest
 
 ## CI
 
-CodeQL runs on push and weekly. There is no test workflow yet: run `pytest` locally before pushing.
+CodeQL runs on pushes to `master`, on pull requests targeting `master`, weekly and by manual dispatch; pushing a feature branch alone does not trigger a scan. There is no test workflow yet: run `pytest` locally before pushing.
 
 ## Rules
 
