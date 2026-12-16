@@ -1,0 +1,34 @@
+name: CI
+
+# Runs the repository's own checks on every pull request. Before this, the tests only ran by hand.
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Not the suite's shared python-ci.yml: WSDiscovery is published as source only, so it is the one
+  # package allowed to build. Everything is still hash-locked.
+  # The live Gemini test skips itself without a key; live-gemini.yml runs it.
+  pytest:
+    name: pytest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: >-
+          pip install --require-hashes --only-binary :all: --no-binary wsdiscovery
+          -r requirements-dev.txt
+      - run: python -m pytest -q
+        env:
+          PYTHONPATH: src

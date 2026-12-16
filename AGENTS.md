@@ -23,7 +23,7 @@ pytest
 
 ## CI
 
-CodeQL runs on pushes to `master`, on pull requests targeting `master`, weekly and by manual dispatch; pushing a feature branch alone does not trigger a scan. There is no test workflow yet: run `pytest` locally before pushing.
+CodeQL runs on pushes to `master`, on pull requests targeting `master`, weekly and by manual dispatch; pushing a feature branch alone does not trigger a scan. `ci.yml` runs pytest on every pull request and on `master`, from the hash-locked `requirements-dev.txt`; regenerate that file with the command in its header when `pyproject.toml` changes.
 
 ## Rules
 
